@@ -1,0 +1,371 @@
+{
+    "name": "Automated LinkdIn Post Generator",
+    "nodes": [
+        {
+            "parameters": {
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+            "typeVersion": 1.4,
+            "position": [
+                -928,
+                96
+            ],
+            "id": "2a2ef05b-da0a-44e3-a4a1-8a37d0bc364f",
+            "name": "When chat message received",
+            "webhookId": "webhookId"
+        },
+        {
+            "parameters": {
+                "content": "## Generate the topic",
+                "height": 256,
+                "width": 400
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -720,
+                48
+            ],
+            "typeVersion": 1,
+            "id": "ffe41d97-5ada-4bbf-817e-5b03e9e2e276",
+            "name": "Sticky Note"
+        },
+        {
+            "parameters": {
+                "modelName": "models/gemini-3-flash-preview",
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+            "typeVersion": 1,
+            "position": [
+                -736,
+                368
+            ],
+            "id": "7ac8f19f-40c9-4915-a07d-4aa9f6c6ef63",
+            "name": "Gemini",
+            "credentials": {
+                "googlePalmApi": {
+                    "id": "05LtLG3CsPJUyL2i",
+                    "name": "Google Gemini(PaLM) Api account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "promptType": "define",
+                "text": "Define your Message",
+                "hasOutputParser": true,
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "typeVersion": 3.1,
+            "position": [
+                -640,
+                96
+            ],
+            "id": "6184d90d-ac32-4511-863e-60bcb32226d9",
+            "name": "Topic Generator"
+        },
+        {
+            "parameters": {
+                "content": "## Draft LinkdIn Post",
+                "height": 256,
+                "width": 448
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -256,
+                48
+            ],
+            "typeVersion": 1,
+            "id": "39210dcd-dc73-4d25-8bf8-923e49c26304",
+            "name": "Sticky Note1"
+        },
+        {
+            "parameters": {
+                "promptType": "define",
+                "text": "Define your Message",
+                "hasOutputParser": true,
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "typeVersion": 3.1,
+            "position": [
+                -160,
+                96
+            ],
+            "id": "ca8b3371-c3ec-4e44-ac19-d57726103ede",
+            "name": "AI Agent"
+        },
+        {
+            "parameters": {
+                "content": "## Store the Response and Post it on LinkdIn",
+                "height": 256,
+                "width": 528
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                256,
+                48
+            ],
+            "typeVersion": 1,
+            "id": "5ef9ce07-6903-4299-8ef1-cf8cb9fd1d94",
+            "name": "Sticky Note2"
+        },
+        {
+            "parameters": {
+                "modelName": "models/gemini-3-flash-preview",
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+            "typeVersion": 1,
+            "position": [
+                -240,
+                352
+            ],
+            "id": "f67327c5-d0c6-4b0a-9817-07592bf13eec",
+            "name": "Post Creator",
+            "credentials": {
+                "googlePalmApi": {
+                    "id": "05LtLG3CsPJUyL2i",
+                    "name": "Google Gemini(PaLM) Api account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "jsonSchemaExample": "Define your Message"
+            },
+            "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+            "typeVersion": 1.3,
+            "position": [
+                -400,
+                352
+            ],
+            "id": "3cfd61c0-7e78-4cba-be30-625a9fbe95a2",
+            "name": "Structured Input"
+        },
+        {
+            "parameters": {
+                "jsonSchemaExample": "Define your Message"
+            },
+            "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+            "typeVersion": 1.3,
+            "position": [
+                112,
+                352
+            ],
+            "id": "54ec2f9b-9b1b-4ade-aa20-e5b5d49f4afc",
+            "name": "Structured Output"
+        },
+        {
+            "parameters": {
+                "operation": "appendOrUpdate",
+                "documentId": {
+                    "__rl": true,
+                    "value": "your google doc id",
+                    "mode": "list",
+                    "cachedResultName": "n8n-testing",
+                    "cachedResultUrl": "Your Google Doc Link"
+                },
+                "sheetName": {
+                    "__rl": true,
+                    "value": "gid=0",
+                    "mode": "list",
+                    "cachedResultName": "Sheet1",
+                    "cachedResultUrl": "Your Google Doc Link"
+                },
+                "columns": {
+                    "mappingMode": "defineBelow",
+                    "value": {
+                        "Post": "={{ $json.output.post_content }}",
+                        "Title": "={{ $json.output.post_title }}",
+                        "Hook": "={{ $json.output.post_hook }}"
+                    },
+                    "matchingColumns": [
+                        "Hook"
+                    ],
+                    "schema": [
+                        {
+                            "id": "Title",
+                            "displayName": "Title",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true,
+                            "removed": false
+                        },
+                        {
+                            "id": "Post",
+                            "displayName": "Post",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true,
+                            "removed": false
+                        },
+                        {
+                            "id": "Hook",
+                            "displayName": "Hook",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true,
+                            "removed": false
+                        }
+                    ],
+                    "attemptToConvertTypes": false,
+                    "convertFieldsToString": false
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.googleSheets",
+            "typeVersion": 4.7,
+            "position": [
+                336,
+                128
+            ],
+            "id": "eeb3a3ea-8a51-4c16-a150-ee95b5143eb7",
+            "name": "Append Post",
+            "credentials": {
+                "googleSheetsOAuth2Api": {
+                    "id": "AtTtUVO02Q7d4e5C",
+                    "name": "Google Sheets account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "operation": "uploadText",
+                "user": "n8n-learning",
+                "platform": [
+                    "linkedin"
+                ],
+                "title": "={{ $json.Title }}",
+                "linkedinTitle": "={{ $json.Title }}\n\n{{ $json.Post }}",
+                "targetLinkedinPageId": "me"
+            },
+            "type": "n8n-nodes-upload-post.uploadPost",
+            "typeVersion": 1,
+            "position": [
+                560,
+                128
+            ],
+            "id": "e0c10666-eeaa-45a3-93c1-2541c0566762",
+            "name": "LinkedIn Post",
+            "credentials": {
+                "uploadPostApi": {
+                    "id": "6NJDAruysQb7Gtxk",
+                    "name": "Upload Post account"
+                }
+            }
+        }
+    ],
+    "pinData": {},
+    "connections": {
+        "When chat message received": {
+            "main": [
+                [
+                    {
+                        "node": "Topic Generator",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Gemini": {
+            "ai_languageModel": [
+                [
+                    {
+                        "node": "Topic Generator",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Topic Generator": {
+            "main": [
+                [
+                    {
+                        "node": "AI Agent",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "AI Agent": {
+            "main": [
+                [
+                    {
+                        "node": "Append Post",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Post Creator": {
+            "ai_languageModel": [
+                [
+                    {
+                        "node": "AI Agent",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Structured Input": {
+            "ai_outputParser": [
+                [
+                    {
+                        "node": "Topic Generator",
+                        "type": "ai_outputParser",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Structured Output": {
+            "ai_outputParser": [
+                [
+                    {
+                        "node": "AI Agent",
+                        "type": "ai_outputParser",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Append Post": {
+            "main": [
+                [
+                    {
+                        "node": "LinkedIn Post",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": false,
+    "settings": {
+        "executionOrder": "v1",
+        "binaryMode": "separate",
+        "availableInMCP": false
+    },
+    "versionId": "df156672-0fd2-4dde-b879-fd3c2f852d98",
+    "meta": {
+        "templateCredsSetupCompleted": true,
+        "instanceId": "instanceId"
+    },
+    "id": "JrBSItpoO1xuNSlR",
+    "tags": []
+}
