@@ -232,7 +232,7 @@
             "name": "Append Post",
             "credentials": {
                 "googleSheetsOAuth2Api": {
-                    "id": "AtTtUVO02Q7d4e5C",
+                    "id": "xxxxxxxxxx",
                     "name": "Google Sheets account"
                 }
             }
